@@ -74,21 +74,21 @@
   },
   "campPricing": [
     {
-      "amount": "$206",
+      "amount": "$210",
       "href": "https://brilliantdancesport.squarespace.com/pay-link/364c5fdd-4913-48ab-8a60-8b245119a2cc",
       "note": "Training Camp Day 1 only",
       "short": "Friday",
       "title": "Friday, January 8"
     },
     {
-      "amount": "$206",
+      "amount": "$210",
       "href": "https://brilliantdancesport.squarespace.com/pay-link/069cd7f5-e087-452d-9017-8de672c21046",
       "note": "Training Camp Day 2 only",
       "short": "Saturday",
       "title": "Saturday, January 9"
     },
     {
-      "amount": "$391.40",
+      "amount": "$395",
       "href": "https://brilliantdancesport.squarespace.com/pay-link/4bbdc44d-208d-4dc9-964e-f935e27f53e9",
       "note": "Friday, January 8 and Saturday, January 9",
       "short": "both days",
