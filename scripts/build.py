@@ -878,8 +878,7 @@ def build_camp(content):
 <div class="duo">
   <div class="panel {reveal()}"><h3 class="h3-display">{w1}, {m1} {n1}</h3><p class="day-sub">Training Camp &mdash; Day 1</p><ul class="time-list">{camp_items}</ul></div>
   <div class="panel {reveal()}"><h3 class="h3-display">{w2}, {m2} {n2}</h3><p class="day-sub">Training Camp &mdash; Day 2</p><ul class="time-list">{camp_items}</ul></div>
-</div>
-<p class="small-note">Published daily program, repeated on both camp days. Lesson availability and coaching assignments will be announced.</p>""", "alt", section_head("Schedule", "Two days of training", "", "campdays-title", "left"), "campdays-title") \
+</div>""", "alt", section_head("Schedule", "Two days of training", "", "campdays-title", "left"), "campdays-title") \
         + section(pricing_html, "", section_head("Pricing", "Camp pricing", "", "price-title", "left"), "price-title") \
         + section(coaches, "alt", section_head("Faculty", "Coaches", "", "coach-title", "left"), "coach-title")
     page("camp.html", content, "Brilliant Ballroom Training Camp", f"Brilliant Ballroom Training Camp, {site['campDates']}: two days of training ahead of the {site['eventDate']} competition.", "camp.html", body)
