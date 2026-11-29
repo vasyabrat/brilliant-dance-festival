@@ -869,8 +869,9 @@ def build_camp(content):
     </dl>
   </div>
   <div class="{reveal()}">
-    <div class="notice left"><h3 class="h3-display">Registration status</h3><p>{e(status)}</p>
-      {'<div class="actions">' + btn("See pricing and pay", "#price-title", "primary") + '</div>' if paying else ''}<p class="small-note">The 2027 entry forms are for the competition. Questions about camp? <a href="contact.html">Contact the organizer</a>.</p></div>
+    <div class="notice left camp-register">
+      <div class="actions">{btn("Register & Pay Here!", "#price-title", "primary")}</div>
+      <p>Request private lessons by texting <a href="sms:+12675664872">267-566-4872</a> &mdash; Nina Estrina</p></div>
     {'<figure class="photo-slot reveal reveal-img">' + img + '</figure>' if img else ''}
   </div>
 </div>""", "", section_head("Overview", "Camp at Brilliant", "", "camp-title", "left"), "camp-title") \

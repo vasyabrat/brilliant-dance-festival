@@ -503,3 +503,5 @@ ul, ol { margin: 0; padding: 0; }
 @media (max-width: 800px) { .coach-pass { grid-template-columns: minmax(0, 1fr); padding: 28px 22px; } .coach-pass .btn { width: 100%; } }
 .coach-pass > * { min-width: 0; }
 .coach-pass p, .coach-pass a { overflow-wrap: anywhere; }
+.camp-register .actions { margin-top: 0; }
+.camp-register p { margin: 18px 0 0; font-size: 1.0625rem; }
