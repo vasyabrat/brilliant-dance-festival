@@ -329,6 +329,13 @@
     },
     {
       "joint": "",
+      "name": "Grażyna Grabicka",
+      "photo": "assets/images/people/grazyna-grabicka.png",
+      "quote": "",
+      "role": "Judge"
+    },
+    {
+      "joint": "",
       "name": "Eric Groysman",
       "photo": "assets/images/people/eric-groysman.png",
       "quote": "",
@@ -352,13 +359,6 @@
       "joint": "",
       "name": "Sasha Kalenyuk",
       "photo": "assets/images/people/sasha-kalenyuk-v2.png",
-      "quote": "",
-      "role": "Judge"
-    },
-    {
-      "joint": "",
-      "name": "Grażyna Grabicka",
-      "photo": "assets/images/people/grazyna-grabicka.png",
       "quote": "",
       "role": "Judge"
     }
