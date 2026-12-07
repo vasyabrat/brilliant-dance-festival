@@ -24,6 +24,12 @@
         "photo": "assets/images/people/artem-kuklin-v2.png",
         "quote": "",
         "role": "Ballroom Coach"
+      },
+      {
+        "name": "Grażyna Grabicka",
+        "photo": "assets/images/people/grazyna-grabicka.png",
+        "quote": "",
+        "role": "Ballroom Coach"
       }
     ],
     "faculty": [],
@@ -346,6 +352,13 @@
       "joint": "",
       "name": "Sasha Kalenyuk",
       "photo": "assets/images/people/sasha-kalenyuk-v2.png",
+      "quote": "",
+      "role": "Judge"
+    },
+    {
+      "joint": "",
+      "name": "Grażyna Grabicka",
+      "photo": "assets/images/people/grazyna-grabicka.png",
       "quote": "",
       "role": "Judge"
     }
