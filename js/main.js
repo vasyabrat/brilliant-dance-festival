@@ -67,6 +67,22 @@
       items.forEach(function (el) { io.observe(el); });
     }
 
+    // ---- Gold frame trace (decorative only; content never waits on it) ----
+    var frames = document.querySelectorAll('.trace-frame');
+    if (frames.length) {
+      if (reduce || !('IntersectionObserver' in window)) {
+        frames.forEach(function (el) { el.classList.add('is-traced'); });
+      } else {
+        root.classList.add('trace-ready');
+        var tio = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) { en.target.classList.add('is-traced'); tio.unobserve(en.target); }
+          });
+        }, { threshold: 0.35 });
+        frames.forEach(function (el) { tio.observe(el); });
+      }
+    }
+
     // ---- Contact form ----
     // No backend is connected. Submitting opens the visitor's email app with the
     // message pre-filled and addressed to the organizer; nothing is sent automatically.

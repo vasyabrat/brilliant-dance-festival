@@ -125,6 +125,46 @@ def partner_feature(content):
 </section>"""
 
 
+
+def partner_vendor_feature(vp, vendor):
+    """Vendors page: compact two-column DS.Sight feature (copy + still/sample). Content never depends on JS."""
+    media_base = vp.get("featureMedia", "")
+    alt = vp.get("featureMediaAlt", "")
+    if vp.get("featureVideo"):
+        media = (f'<video controls muted playsinline preload="none" poster="{e(media_base)}.webp" aria-label="{e(alt)}">'
+                 f'<source src="{e(vp["featureVideo"])}" type="video/mp4"></video>')
+    elif media_base:
+        media = (f'<picture><source type="image/webp" srcset="{e(media_base)}.webp">'
+                 f'<img src="{e(media_base)}.png" alt="{e(alt)}" width="765" height="1000" decoding="async"></picture>')
+    else:
+        media = ""
+    trace = '<span class="trace" aria-hidden="true"><i class="t1"></i><i class="t2"></i><i class="t3"></i><i class="t4"></i></span>'
+    media_html = f'<figure class="dss-media trace-frame">{media}{trace}</figure>' if media else ""
+    logo = (f'<a class="dss-logo" href="{e(vp["url"])}" target="_blank" rel="noopener"><img src="{e(vp["logo"])}" alt="{e(vp["name"])}" width="400" height="400" decoding="async"></a>'
+            if vp.get("logo") else "")
+    return f"""
+<section class="dss-section" aria-labelledby="dss-title">
+  <div class="container">
+    <article class="dss-feature">
+      <div class="dss-copy">
+        <div class="dss-brand">{logo}<p class="dss-eyebrow">{e(vp["featureEyebrow"])}</p></div>
+        <h2 id="dss-title">{e(vp["featureHeadline"])}</h2>
+        <p class="dss-text">{e(vp["featureText"])}</p>
+        <div class="dss-actions">
+          <div class="dss-main">
+            {ext_btn(vp["compLabel"], vp["compUrl"], "gold")}
+            <p class="dss-note">{e(vp["bundleNote"])}</p>
+          </div>
+          {ext_btn(vp["campLabel"], vp["campUrl"], "ghost")}
+        </div>
+        <p class="dss-site"><a href="{e(vp["url"])}" target="_blank" rel="noopener">Visit dssight.com</a></p>
+      </div>
+      {media_html}
+    </article>
+  </div>
+</section>"""
+
+
 def partner_callout(content, which):
     """Short booking callout for the Camp ('camp') or Competition ('comp') page."""
     vp = content.get("videoPartner")
@@ -782,16 +822,28 @@ def vendor_card(v, vp=None):
 
 def build_vendors(content):
     site = content["site"]
-    vendors = "".join(vendor_card(v, content.get("videoPartner")) for v in content["vendors"])
+    vp = content.get("videoPartner")
+    featured = [v for v in content["vendors"] if v.get("featured")] if vp else []
+    rest = [v for v in content["vendors"] if v not in featured]
+    vendors = "".join(vendor_card(v, vp) for v in rest)
     sponsors = "".join(vendor_card(s) for s in content["sponsors"])
     v_html = f'<ul class="vendor-grid">{vendors}</ul>' if vendors else tba("Vendors will be announced.")
     s_html = f'<ul class="vendor-grid">{sponsors}</ul>' if sponsors else ""
-    body = page_hero(e(site["eventDate"]), "Vendors", f"Businesses and service providers at {e(site['name'])}.") \
-        + section(v_html, "", section_head("Vendors", "Beauty, apparel, photography &amp; video", "", "vendors-title", "left"), "vendors-title") \
+    hero = f"""
+<section class="page-hero page-hero--compact">
+  <div class="container narrow-left">
+    <p class="eyebrow">{e(site["eventDate"])}</p>
+    <h1>Vendors</h1>
+    <p class="lede">Businesses and service providers at {e(site['name'])}.</p>
+  </div>
+</section>
+"""
+    feature = partner_vendor_feature(vp, featured[0]) if featured else ""
+    body = hero + feature \
+        + section(v_html, "vendors-rest", section_head("Vendors", "Beauty, apparel, photography &amp; video", "", "vendors-title", "left"), "vendors-title") \
         + (section(s_html, "alt", section_head("Sponsors", "Thank you to our sponsors", "", "sponsors-title", "left"), "sponsors-title") if s_html else "") \
         + section('<p class="small-note center">Interested in being a vendor? <a href="contact.html">Get in touch</a>.</p>', "")
     page("vendors.html", content, "Vendors", f"Vendors at {site['name']} 2027.", "vendors.html", body)
-
 
 def build_hotel(content):
     site = content["site"]

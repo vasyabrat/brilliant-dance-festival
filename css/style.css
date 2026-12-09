@@ -544,3 +544,65 @@ ul, ol { margin: 0; padding: 0; }
   .vendor-featured .vendor-logo { aspect-ratio: auto; height: 180px; }
   .partner-body .actions .btn, .vendor-featured .vendor-actions .btn { width: 100%; justify-content: space-between; text-align: left; }
 }
+
+/* ---------- Vendors page: compact header + DS.Sight feature ---------- */
+.page-hero--compact { padding: 28px 0 26px; }
+.page-hero--compact h1 { margin-bottom: 6px; font-size: clamp(2.25rem, 4.5vw, 3.25rem); }
+.page-hero--compact .lede { font-size: 1rem; }
+@media (max-width: 640px) { .page-hero--compact { padding: 30px 0 28px; } }
+.dss-section { padding: 28px 0 0; }
+.section.vendors-rest { padding-top: 72px; }
+@media (max-width: 760px) { .dss-section { padding-top: 24px; } .section.vendors-rest { padding-top: 52px; } }
+
+.dss-feature { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.75fr); gap: 44px; align-items: center; padding: 32px 40px; background: var(--navy); color: var(--on-dark); border-radius: var(--radius-lg); border-top: 3px solid var(--champagne); }
+.dss-brand { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+.dss-logo { flex: none; width: 52px; height: 52px; border-radius: var(--radius); background: #fff; padding: 4px; display: block; }
+.dss-logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.dss-eyebrow { margin: 0; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--champagne-light); }
+.dss-feature h2 { color: #fff; font-size: clamp(2rem, 3.6vw, 2.9rem); margin: 0 0 14px; }
+.dss-text { color: var(--on-dark-muted); max-width: 54ch; margin: 0 0 22px; }
+.dss-actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 14px 16px; }
+.dss-main { display: flex; flex-direction: column; gap: 8px; max-width: 100%; }
+.dss-note { margin: 0; font-size: 0.8125rem; line-height: 1.45; color: var(--on-dark-muted); max-width: 34ch; }
+.dss-site { margin: 18px 0 0; font-size: 0.9375rem; }
+.dss-site a { color: var(--champagne-light); }
+.dss-feature :focus-visible { outline-color: var(--champagne-light); }
+.btn-gold { background: var(--champagne-light); color: var(--navy-deep); }
+.btn-gold:hover { background: #e8d6ab; color: var(--navy-deep); transform: translateY(-1px); }
+
+.dss-media { position: relative; margin: 0; aspect-ratio: 4 / 5; max-height: 470px; width: 100%; border-radius: var(--radius); overflow: hidden;
+  background: radial-gradient(120% 90% at 30% 15%, rgba(217,194,142,0.22), transparent 60%), linear-gradient(160deg, var(--navy-2), var(--navy-deep)); }
+.dss-media img, .dss-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; display: block; }
+.dss-media video { object-fit: cover; }
+
+/* Gold line tracing the frame. Drawn by default; only animates when JS is ready and motion is allowed. */
+.trace { position: absolute; inset: 10px; pointer-events: none; }
+.trace i { position: absolute; background: var(--champagne); display: block; }
+.trace .t1 { top: 0; left: 0; right: 0; height: 1.5px; transform-origin: left; }
+.trace .t2 { top: 0; right: 0; bottom: 0; width: 1.5px; transform-origin: top; }
+.trace .t3 { bottom: 0; left: 0; right: 0; height: 1.5px; transform-origin: right; }
+.trace .t4 { top: 0; left: 0; bottom: 0; width: 1.5px; transform-origin: bottom; }
+@media (prefers-reduced-motion: no-preference) {
+  .trace-ready:not(.js-failed) .trace-frame .t1, .trace-ready:not(.js-failed) .trace-frame .t3 { transform: scaleX(0); }
+  .trace-ready:not(.js-failed) .trace-frame .t2, .trace-ready:not(.js-failed) .trace-frame .t4 { transform: scaleY(0); }
+  .trace-ready .trace-frame .trace i { transition: transform 0.55s cubic-bezier(.65,0,.35,1); }
+  .trace-ready .trace-frame .t2 { transition-delay: 0.5s; }
+  .trace-ready .trace-frame .t3 { transition-delay: 1s; }
+  .trace-ready .trace-frame .t4 { transition-delay: 1.5s; }
+  .trace-ready:not(.js-failed) .trace-frame.is-traced .trace i { transform: none; }
+}
+
+@media (max-width: 860px) {
+  .dss-feature { grid-template-columns: 1fr; gap: 26px; padding: 28px 22px; }
+  .dss-media { aspect-ratio: 16 / 11; }
+  .dss-actions, .dss-main { width: 100%; }
+  .dss-actions .btn { width: 100%; justify-content: space-between; text-align: left; }
+}
+@media (max-width: 640px) {
+  .page-hero--compact { padding: 22px 0 20px; }
+  .page-hero--compact .lede { font-size: 0.9375rem; }
+  .dss-section { padding-top: 18px; }
+  .dss-feature { padding: 24px 20px; gap: 22px; }
+  .dss-brand { margin-bottom: 12px; }
+  .dss-text { font-size: 0.9375rem; margin-bottom: 18px; }
+}
