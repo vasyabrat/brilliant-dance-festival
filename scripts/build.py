@@ -140,6 +140,16 @@ def partner_vendor_feature(vp, vendor):
         media = ""
     trace = '<span class="trace" aria-hidden="true"><i class="t1"></i><i class="t2"></i><i class="t3"></i><i class="t4"></i></span>'
     media_html = f'<figure class="dss-media trace-frame">{media}{trace}</figure>' if media else ""
+    bundle = ""
+    if vp.get("bundleTitle"):
+        mark = (f'<img class="dss-bundle-mark" src="{e(vp["bundleLogo"])}" alt="{e(vp.get("bundleLogoAlt", ""))}" width="197" height="320" decoding="async">'
+                if vp.get("bundleLogo") else "")
+        link = (f'<a class="dss-bundle-link" href="{e(vp["bundleUrl"])}" target="_blank" rel="noopener">{e(vp["bundleLinkLabel"])}{ARROW}</a>'
+                if vp.get("bundleUrl") else "")
+        bundle = (f'<aside class="dss-bundle" aria-labelledby="dss-bundle-title">{mark}<div class="dss-bundle-body">'
+                  f'<p class="dss-bundle-label">{e(vp.get("bundleLabel", ""))}</p>'
+                  f'<h3 id="dss-bundle-title">{e(vp["bundleTitle"])}</h3>'
+                  f'<p>{e(vp.get("bundleText", ""))}</p>{link}</div></aside>')
     logo = (f'<a class="dss-logo" href="{e(vp["url"])}" target="_blank" rel="noopener"><img src="{e(vp["logo"])}" alt="{e(vp["name"])}" width="400" height="400" decoding="async"></a>'
             if vp.get("logo") else "")
     return f"""
@@ -151,10 +161,8 @@ def partner_vendor_feature(vp, vendor):
         <h2 id="dss-title">{e(vp["featureHeadline"])}</h2>
         <p class="dss-text">{e(vp["featureText"])}</p>
         <div class="dss-actions">
-          <div class="dss-main">
-            {ext_btn(vp["compLabel"], vp["compUrl"], "gold")}
-            <p class="dss-note">{e(vp["bundleNote"])}</p>
-          </div>
+          {ext_btn(vp["compLabel"], vp["compUrl"], "gold")}
+          {bundle}
           {ext_btn(vp["campLabel"], vp["campUrl"], "ghost")}
         </div>
         <p class="dss-site"><a href="{e(vp["url"])}" target="_blank" rel="noopener">Visit dssight.com</a></p>
