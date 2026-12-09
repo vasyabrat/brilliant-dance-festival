@@ -612,6 +612,21 @@
     {
       "buttonLabel": "",
       "buttonUrl": "",
+      "category": "Official Videography Partner",
+      "desc": "DS.Sight will be behind the camera all three days, filming practice rounds during Brilliant Training Camp on January 8–9 and competition performances on January 10. Book camp round videos or preorder your competition footage directly with DS.Sight.",
+      "email": "",
+      "instagram": "",
+      "logo": "assets/images/vendors/ds-sight.jpg",
+      "name": "DS.Sight",
+      "note": "",
+      "phone": "",
+      "website": "https://www.dssight.com/",
+      "websiteLabel": "dssight.com",
+      "featured": true
+    },
+    {
+      "buttonLabel": "",
+      "buttonUrl": "",
       "category": "Beauty",
       "desc": "Beauty services",
       "email": "Luxbeautystudio2024@gmail.com",
@@ -693,20 +708,6 @@
       "phone": "",
       "website": "",
       "websiteLabel": ""
-    },
-    {
-      "buttonLabel": "Order Your Videos",
-      "buttonUrl": "https://dssight.com/",
-      "category": "Video Vendor",
-      "desc": "Competition videography and dance videos.",
-      "email": "",
-      "instagram": "",
-      "logo": "assets/images/vendors/ds-sight.jpg",
-      "name": "DS Sight",
-      "note": "",
-      "phone": "",
-      "website": "https://dssight.com/",
-      "websiteLabel": "dssight.com"
     }
   ],
   "whyChooseUs": [
@@ -726,5 +727,18 @@
       "text": "The festival is a unique opportunity for rising ballroom stars to shine on a national stage.",
       "title": "Unique Platform for Young Talent"
     }
-  ]
+  ],
+  "videoPartner": {
+    "name": "DS.Sight",
+    "title": "Official Videography Partner",
+    "url": "https://www.dssight.com/",
+    "logo": "assets/images/vendors/ds-sight.jpg",
+    "text": "DS.Sight will be behind the camera all three days, filming practice rounds during Brilliant Training Camp on January 8–9 and competition performances on January 10. Book camp round videos or preorder your competition footage directly with DS.Sight.",
+    "campLabel": "Book Camp Round Videos · Jan 8–9",
+    "campUrl": "https://www.dssight.com/brilliant-camp",
+    "campNote": "Filming practice rounds during Brilliant Training Camp on January 8–9. Book camp round videos directly with DS.Sight.",
+    "compLabel": "Preorder Competition Videos · Jan 10",
+    "compUrl": "https://www.dssight.com/preorder",
+    "compNote": "Filming competition performances on January 10. Preorder your competition footage directly with DS.Sight."
+  }
 }

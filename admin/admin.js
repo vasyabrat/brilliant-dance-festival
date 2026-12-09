@@ -31,6 +31,7 @@
     { key: "campCoaches", title: "Camp Coaches", desc: "Camp coaches (faculty), plus Ballroom and Latin division coaches." },
     { key: "partnerSearch", title: "Partner Search Listings", desc: "" },
     { key: "vendors", title: "Vendors", desc: "" },
+    { key: "videoPartner", title: "Videography Partner (DS.Sight)", desc: "Featured videography partner block on the homepage, Camp, Competition and Vendors pages. Prices and checkout stay on the partner's site." },
     { key: "sponsors", title: "Sponsors", desc: "" },
     { key: "hotel", title: "Hotel", desc: "" },
     { key: "contact", title: "Contact Info", desc: "" },

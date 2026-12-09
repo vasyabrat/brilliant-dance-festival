@@ -86,6 +86,59 @@ def btn(label, href, kind="primary", arrow=True, extra=""):
     return f'<a class="btn btn-{kind}" href="{e(href)}"{extra}>{e(label)}{ARROW if arrow else ""}</a>'
 
 
+def ext_btn(label, href, kind="primary"):
+    return f'<a class="btn btn-{kind}" href="{e(href)}" target="_blank" rel="noopener">{e(label)}{ARROW}</a>'
+
+
+def partner_name_link(vp):
+    return f'<a href="{e(vp["url"])}" target="_blank" rel="noopener">{e(vp["name"])}</a>'
+
+
+def partner_buttons(vp, kind_camp="primary", kind_comp="secondary"):
+    out = []
+    if vp.get("campUrl"):
+        out.append(ext_btn(vp["campLabel"], vp["campUrl"], kind_camp))
+    if vp.get("compUrl"):
+        out.append(ext_btn(vp["compLabel"], vp["compUrl"], kind_comp))
+    return "".join(out)
+
+
+def partner_feature(content):
+    """Homepage feature block for the official videography partner."""
+    vp = content.get("videoPartner")
+    if not vp:
+        return ""
+    logo = f'<div class="partner-logo"><img src="{e(vp["logo"])}" alt="{e(vp["name"])} logo" width="400" height="400" loading="lazy" decoding="async"></div>' if vp.get("logo") else ""
+    return f"""
+<section class="section partner-section" aria-labelledby="partner-title">
+  <div class="container">
+    <div class="partner-feature {reveal()}">
+      {logo}
+      <div class="partner-body">
+        <p class="eyebrow">Video &middot; January 8&ndash;10</p>
+        <h2 id="partner-title">{partner_name_link(vp)} <span class="partner-sep" aria-hidden="true">|</span> {e(vp["title"])}</h2>
+        <p>{e(vp["text"])}</p>
+        <div class="actions">{partner_buttons(vp)}</div>
+      </div>
+    </div>
+  </div>
+</section>"""
+
+
+def partner_callout(content, which):
+    """Short booking callout for the Camp ('camp') or Competition ('comp') page."""
+    vp = content.get("videoPartner")
+    if not vp or not vp.get(which + "Url"):
+        return ""
+    logo = f'<img class="partner-callout-logo" src="{e(vp["logo"])}" alt="{e(vp["name"])} logo" width="400" height="400" loading="lazy" decoding="async">' if vp.get("logo") else ""
+    return f"""
+<section class="section partner-callout-section"><div class="container"><aside class="partner-callout {reveal()}" aria-label="{e(vp["name"])} videography">
+  {logo}
+  <div class="partner-callout-text"><p class="partner-callout-title">{partner_name_link(vp)} <span class="partner-sep" aria-hidden="true">|</span> {e(vp["title"])}</p><p>{e(vp[which + "Note"])}</p></div>
+  <div class="partner-callout-action">{ext_btn(vp[which + "Label"], vp[which + "Url"], "primary")}</div>
+</aside></div></section>"""
+
+
 def tba(text):
     """Compact 'to be announced' message."""
     return f'<p class="tba">{e(text)}</p>'
@@ -496,6 +549,8 @@ def build_home(content):
   </div>
 </section>
 
+{partner_feature(content)}
+
 {section(f'''
 <div class="duo">
   <article class="path path-camp {reveal()}">
@@ -612,7 +667,7 @@ def build_competition(content):
     {cats}
     <p class="small-note">Fees, levels and dance lists are on each registration form.</p>
   </div>
-</div>""", "", section_head("Details", "What to know before you enter", "", "comp-title", "left"), "comp-title") + section(f"""
+</div>""", "", section_head("Details", "What to know before you enter", "", "comp-title", "left"), "comp-title") + partner_callout(content, "comp") + section(f"""
 <ul class="program program-wide {reveal()}">{program}</ul>
 <p class="small-note">Times are local venue time. This is the published program; final scheduling is posted during event week and may change with entries. <a href="schedule.html">See the full schedule</a>.</p>""",
         "alt", section_head("Sunday, " + e(site["eventDate"]), "Competition-day program", "", "prog-title", "left"), "prog-title") + section(f"""
@@ -691,7 +746,7 @@ def build_judges(content):
     page("judges.html", content, "Judges & Officials", f"Judges and officials for {site['name']} 2027, {site['eventDate']}.", "judges.html", body)
 
 
-def vendor_card(v):
+def vendor_card(v, vp=None):
     logo = (
         f'<div class="vendor-logo"><img src="{e(v["logo"])}" alt="{e(v["name"])} logo" loading="lazy" decoding="async"></div>'
         if v.get("logo") else f'<div class="vendor-logo vendor-wordmark" aria-hidden="true"><span>{e(v["name"])}</span></div>'
@@ -716,12 +771,18 @@ def vendor_card(v):
     cat = f'<p class="vendor-cat">{e(v["category"])}</p>' if v.get("category") else ""
     desc = f'<p>{e(v["desc"])}</p>' if v.get("desc") and v.get("desc") != v.get("category") else ""
     btn_html = f'<div class="vendor-actions">{"".join(links)}</div>' if links else ""
-    return f'<li class="vendor-card {reveal()}">{logo}<div class="vendor-body">{cat}<h3>{e(v["name"])}</h3>{desc}{note}{meta_html}{btn_html}</div></li>'
+    name_html = e(v["name"])
+    feat = ""
+    if v.get("featured") and vp:
+        name_html = partner_name_link(vp)
+        btn_html = f'<div class="vendor-actions actions">{partner_buttons(vp)}</div>'
+        feat = " vendor-featured"
+    return f'<li class="vendor-card{feat} {reveal()}">{logo}<div class="vendor-body">{cat}<h3>{name_html}</h3>{desc}{note}{meta_html}{btn_html}</div></li>'
 
 
 def build_vendors(content):
     site = content["site"]
-    vendors = "".join(vendor_card(v) for v in content["vendors"])
+    vendors = "".join(vendor_card(v, content.get("videoPartner")) for v in content["vendors"])
     sponsors = "".join(vendor_card(s) for s in content["sponsors"])
     v_html = f'<ul class="vendor-grid">{vendors}</ul>' if vendors else tba("Vendors will be announced.")
     s_html = f'<ul class="vendor-grid">{sponsors}</ul>' if sponsors else ""
@@ -881,6 +942,7 @@ def build_camp(content):
   <div class="panel {reveal()}"><h3 class="h3-display">{w2}, {m2} {n2}</h3><p class="day-sub">Training Camp &mdash; Day 2</p><ul class="time-list">{camp_items}</ul></div>
 </div>""", "alt", section_head("Schedule", "Two days of training", "", "campdays-title", "left"), "campdays-title") \
         + section(pricing_html, "", section_head("Pricing", "Camp pricing", "", "price-title", "left"), "price-title") \
+        + partner_callout(content, "camp") \
         + section(coaches, "alt", section_head("Faculty", "Coaches", "", "coach-title", "left"), "coach-title")
     page("camp.html", content, "Brilliant Ballroom Training Camp", f"Brilliant Ballroom Training Camp, {site['campDates']}: two days of training ahead of the {site['eventDate']} competition.", "camp.html", body)
 
