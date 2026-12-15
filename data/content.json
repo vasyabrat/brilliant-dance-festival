@@ -667,18 +667,20 @@
       "websiteLabel": ""
     },
     {
-      "buttonLabel": "",
-      "buttonUrl": "",
+      "buttonLabel": "Book with ENVY",
+      "buttonUrl": "https://envyimagestudio.com/",
       "category": "Beauty",
-      "desc": "Envy Image Studio — professional beauty services",
+      "desc": "Professional beauty services",
       "email": "envyimagestudio@gmail.com",
-      "instagram": "https://www.instagram.com/envy_nadezda_vlasova?igsh=MWZ5dzIxMzZpd2R2aQ==",
-      "logo": "assets/images/vendors/nadezda-vlasova.jpg",
-      "name": "Nadezda Vlasova",
+      "instagram": "https://www.instagram.com/envyimagestudio/",
+      "logo": "assets/images/vendors/envy-image-studio-square.jpg",
+      "name": "ENVY Image Studio",
       "note": "",
-      "phone": "+1 (347) 481-8056",
-      "website": "https://envyimagestudio.com",
-      "websiteLabel": "envyimagestudio.com"
+      "phone": "(347) 702-1814",
+      "website": "https://envyimagestudio.com/",
+      "websiteLabel": "envyimagestudio.com",
+      "logoAlt": "ENVY Image Studio ad: Book on website envyimagestudio.com, +1 347-702-1814, envyimagestudio@gmail.com, @envyimagestudio",
+      "instagramLabel": "Instagram @envyimagestudio"
     },
     {
       "buttonLabel": "",

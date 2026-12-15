@@ -50,7 +50,7 @@
     judgingPanel: { name: "", role: "Judge", photo: "", joint: "", quote: "" },
     officials: { name: "", role: "", photo: "" },
     partnerSearch: { name: "", level: "", studio: "", coaches: "", contact: "", note: "" },
-    vendors: { name: "", category: "", desc: "", logo: "", website: "", websiteLabel: "", instagram: "", phone: "", email: "", note: "", buttonLabel: "", buttonUrl: "" },
+    vendors: { name: "", category: "", desc: "", logo: "", logoAlt: "", website: "", websiteLabel: "", instagram: "", instagramLabel: "", phone: "", email: "", note: "", buttonLabel: "", buttonUrl: "" },
     sponsors: { name: "", category: "", desc: "", logo: "", website: "", websiteLabel: "", instagram: "", phone: "", email: "", note: "", buttonLabel: "", buttonUrl: "" },
     homeSchedule: { label: "", time: "" },
     competitionSchedule: { time: "", label: "" },

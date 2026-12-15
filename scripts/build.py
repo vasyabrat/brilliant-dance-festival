@@ -796,7 +796,7 @@ def build_judges(content):
 
 def vendor_card(v, vp=None):
     logo = (
-        f'<div class="vendor-logo"><img src="{e(v["logo"])}" alt="{e(v["name"])} logo" loading="lazy" decoding="async"></div>'
+        f'<div class="vendor-logo"><img src="{e(v["logo"])}" alt="{e(v.get("logoAlt") or (v["name"] + " logo"))}" loading="lazy" decoding="async"></div>'
         if v.get("logo") else f'<div class="vendor-logo vendor-wordmark" aria-hidden="true"><span>{e(v["name"])}</span></div>'
     )
     links = []
@@ -806,7 +806,7 @@ def vendor_card(v, vp=None):
     if v.get("website") and not (v.get("buttonUrl") == v.get("website")):
         meta.append(f'<a href="{e(v["website"])}" target="_blank" rel="noopener">{e(v.get("websiteLabel") or "Website")}</a>')
     if v.get("instagram"):
-        meta.append(f'<a href="{e(v["instagram"])}" target="_blank" rel="noopener">Instagram</a>')
+        meta.append(f'<a href="{e(v["instagram"])}" target="_blank" rel="noopener">{e(v.get("instagramLabel") or "Instagram")}</a>')
     if v.get("phone"):
         digits = "".join(ch for ch in v["phone"] if ch.isdigit() or ch == "+")
         if not digits.startswith("+"):
