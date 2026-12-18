@@ -8,3 +8,5 @@ server/venv/
 server/.secret_key
 server/admin_auth.json
 data/backups/
+
+.preview-dist/

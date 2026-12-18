@@ -1,6 +1,33 @@
 {
-  "buildCommand": null,
-  "outputDirectory": ".",
+  "buildCommand": "sh scripts/package-preview.sh",
+  "outputDirectory": ".preview-dist",
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/admin/:path*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/server/:path*",
+      "destination": "/",
+      "permanent": false
+    }
+  ]
 }
