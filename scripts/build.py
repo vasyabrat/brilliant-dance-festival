@@ -104,21 +104,22 @@ def partner_buttons(vp, kind_camp="primary", kind_comp="secondary"):
 
 
 def partner_feature(content):
-    """Homepage feature block for the official videography partner."""
+    """Homepage callout for the two independent media vendors."""
     vp = content.get("videoPartner")
     if not vp:
         return ""
     logo = f'<div class="partner-logo"><img src="{e(vp["logo"])}" alt="{e(vp["name"])} logo" width="400" height="400" loading="lazy" decoding="async"></div>' if vp.get("logo") else ""
+    photo = vp["homePhoto"]
     return f"""
 <section class="section partner-section" aria-labelledby="partner-title">
   <div class="container">
     <div class="partner-feature {reveal()}">
       {logo}
       <div class="partner-body">
-        <p class="eyebrow">Video &middot; January 8&ndash;10</p>
-        <h2 id="partner-title">{partner_name_link(vp)} <span class="partner-sep" aria-hidden="true">|</span> {e(vp["title"])}</h2>
-        <p>{e(vp["text"])}</p>
-        <div class="actions">{partner_buttons(vp)}</div>
+        <p class="eyebrow">Official media &middot; January 10</p>
+        <h2 id="partner-title">Competition photos &amp; videos</h2>
+        <p><strong>DS.Sight</strong> films your dances and <strong>{e(photo["name"])}</strong> captures your competition photos. Book either service, or place both orders separately using the same dancer or couple name and email. The vendors will match your orders, confirm any eligible discount and send separate payment instructions.</p>
+        <div class="actions">{ext_btn("Book Competition Videos", vp["compUrl"], "primary")} {ext_btn("Book Competition Photos", photo["url"], "secondary")}</div>
       </div>
     </div>
   </div>
@@ -179,6 +180,18 @@ def partner_callout(content, which):
     if not vp or not vp.get(which + "Url"):
         return ""
     logo = f'<img class="partner-callout-logo" src="{e(vp["logo"])}" alt="{e(vp["name"])} logo" width="400" height="400" loading="lazy" decoding="async">' if vp.get("logo") else ""
+    if which == "camp":
+        camp = vp["campCoverage"]
+        return f"""
+<section class="section partner-callout-section"><div class="container"><aside class="partner-callout {reveal()}" aria-labelledby="camp-media-title">
+  {logo}
+  <div class="partner-callout-text">
+    <h2 class="partner-callout-title" id="camp-media-title">DS.Sight Camp Media &middot; $300 for both days</h2>
+    <p>January 8–9: Get private-lesson clips, photos with your coaches and video of every practice round you dance. Media coverage is separate from camp tuition.</p>
+    <p><a class="text-link" href="{e(camp["roundsUrl"])}" target="_blank" rel="noopener">Prebook individual round videos for $20 each</a> before January 8 (Eastern time).</p>
+  </div>
+  <div class="partner-callout-action">{ext_btn("Book Two-Day Camp Media", camp["url"], "primary")}</div>
+</aside></div></section>"""
     return f"""
 <section class="section partner-callout-section"><div class="container"><aside class="partner-callout {reveal()}" aria-label="{e(vp["name"])} videography">
   {logo}

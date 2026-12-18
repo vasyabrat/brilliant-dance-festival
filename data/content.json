@@ -754,6 +754,14 @@
     "bundleLogoAlt": "NZM Dance Photo",
     "featureMedia": "assets/images/camp-couple",
     "featureMediaAlt": "Latin couple mid-performance",
-    "featureVideo": ""
+    "featureVideo": "",
+    "homePhoto": {
+      "name": "NZM Dance Photo",
+      "url": "https://forms.gle/sLALWpyP5kJs5xks7"
+    },
+    "campCoverage": {
+      "url": "https://www.dssight.com/brilliant-camp?package=coverage#bc-book-wrap",
+      "roundsUrl": "https://www.dssight.com/brilliant-camp?package=rounds#bc-book-wrap"
+    }
   }
 }
