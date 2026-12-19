@@ -775,14 +775,40 @@ def build_about(content):
 
 def build_partner_search(content):
     site = content["site"]
+    form_url = "https://form.jotform.com/263526008727055"
     cards = "".join(
         f"""<li class="listing {reveal()}"><h3>{e(p["name"])}</h3>
         <p><strong>Level:</strong> {e(p["level"])}<br><strong>Studio:</strong> {e(p["studio"])}<br><strong>Coaches:</strong> {e(p["coaches"])}<br><strong>Contact:</strong> {e(p["contact"])}</p>
         <p>{e(p["note"])}</p></li>""" for p in content["partnerSearch"]
     )
-    inner = f'<ul class="listings">{cards}</ul>' if cards else f'<div class="notice {reveal()}"><h2>No listings yet</h2><p>Dancers looking for a Latin partner for the 2027 festival will be listed here. To be listed or to ask about partners, <a href="contact.html">contact the organizer</a>.</p></div>'
-    body = page_hero("Latin only", "Partner Search", f"Dancers looking for a Latin partner ahead of {e(site['eventDate'])}.") + section(inner)
-    page("partner-search.html", content, "Partner Search", f"Partner search for {site['name']} 2027: dancers looking for a Latin partner.", "partner-search.html", body)
+    listings = f'<ul class="listings">{cards}</ul>' if cards else '<div class="notice"><h3>No listings yet</h3><p>Latin partner listings for the 2027 festival will appear here. For questions about current listings, <a href="contact.html">contact the organizer</a>.</p></div>'
+    form = f"""
+<div class="partner-application" id="partner-search-form">
+  <div class="partner-application-intro">
+    <div>
+      <p class="eyebrow">Festival announcements</p>
+      <h2 id="partner-application-title">Submit your partner search</h2>
+      <p>Looking for a partner in Latin, Ballroom, or 10-Dance? Tell us about your dancing, your goals, and the partnership you’re looking for.</p>
+      <p class="partner-application-note">Have a clear dancer photo ready. The organizers review each submission before any announcement is shared.</p>
+    </div>
+    <div class="partner-application-aside">
+      <p class="partner-application-fee">$50 <span>per dancer</span></p>
+      <p>Pay separately by Zelle or check. Details are in the form.</p>
+      {ext_btn("Open form in a new tab", form_url, "secondary")}
+    </div>
+  </div>
+  <iframe class="partner-application-frame" src="{e(form_url)}"
+    title="Brilliant Dance Festival Partner Search Announcement Form"
+    loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+</div>"""
+    body = page_hero("Competition resources", "Partner Search",
+                     f"Find a dance partner or submit a partner-search announcement ahead of {e(site['eventDate'])}.",
+                     btn("Start your partner search", "#partner-search-form", "light")) \
+        + section(form, "partner-application-section", "", "partner-application-title") \
+        + section(listings, "alt", section_head("Current listings", "Latin partner listings", "", "latin-partner-listings"), "latin-partner-listings")
+    page("partner-search.html", content, "Partner Search",
+         f"Submit a partner-search announcement for {site['name']} or browse current Latin partner listings.",
+         "partner-search.html", body, '<link rel="stylesheet" href="css/partner-search.css">')
 
 
 def build_judges(content):
