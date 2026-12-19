@@ -786,9 +786,13 @@ def build_partner_search(content):
   <div class="partner-application-intro">
     <div>
       <p class="eyebrow">Festival announcements</p>
-      <h2 id="partner-application-title">Submit a partner-search announcement</h2>
-      <p>Looking for a partner in Latin, Ballroom, or 10-Dance? Fill out the registration below, then send it to Nina at <a href="mailto:dance@brilliantdancefestival.com">dance@brilliantdancefestival.com</a>.</p>
-      <p class="partner-application-note">Your answers aren’t sent until you send the email. Have a high-quality photo of the dancer ready to attach.</p>
+      <h2 id="partner-application-title">Partner Search Announcement Form</h2>
+      <p>Looking for a partner in Latin, Ballroom, or 10-Dance? Download the fillable PDF, complete it, and save a copy.</p>
+      <p class="partner-application-note">Email the completed PDF and a high-quality dancer photo to Nina at <a href="mailto:dance@brilliantdancefestival.com">dance@brilliantdancefestival.com</a>.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="assets/forms/partner-search.pdf" download="Brilliant Dance Festival - Partner Search Registration.pdf">Download registration PDF</a>
+        <a class="btn btn-secondary" href="mailto:dance@brilliantdancefestival.com?subject=Brilliant%20Dance%20Festival%20Partner%20Search">Email Nina</a>
+      </div>
     </div>
     <aside class="partner-application-aside" aria-label="Payment instructions">
       <p class="partner-application-fee">$50 <span>per dancer</span></p>
@@ -796,80 +800,15 @@ def build_partner_search(content):
       <p><strong>Check:</strong> Payable to Brilliant Dance Festival. Mail to 4671 Neshaminy Blvd., Bensalem, PA 19020.</p>
     </aside>
   </div>
-  <form class="partner-native-form" id="partner-registration" method="post" autocomplete="on">
-    <noscript><p>Enable JavaScript to prepare your registration here, or email <a href="mailto:dance@brilliantdancefestival.com">dance@brilliantdancefestival.com</a> for help.</p></noscript>
-    <fieldset disabled data-partner-fields>
-      <legend class="sr-only">Partner-search registration</legend>
-      <div class="ps-group" role="group" aria-labelledby="ps-profile-heading">
-        <h3 id="ps-profile-heading"><span>01</span> Dancer &amp; contact</h3>
-        <div class="ps-grid">
-          <label>Dancer’s full name <span aria-hidden="true">*</span><input name="dancer" required maxlength="70" autocomplete="off"></label>
-          <label>Studio / coach<input name="studio" maxlength="100" autocomplete="off"></label>
-          <label class="ps-wide">City, state/province and country<input name="location" maxlength="100" autocomplete="off" placeholder="No street address needed"></label>
-          <label>Contact email <span aria-hidden="true">*</span><input name="email" required type="email" maxlength="120" autocomplete="email"></label>
-          <label>Contact phone<input name="phone" type="tel" maxlength="40" autocomplete="tel"></label>
-        </div>
-        <p class="ps-hint">If the dancer is under 18, use a parent or legal guardian’s contact information. Contact details are for Nina and the Festival team, not for the announcement.</p>
-      </div>
-      <div class="ps-group" role="group" aria-labelledby="ps-dance-heading">
-        <h3 id="ps-dance-heading"><span>02</span> Dancing &amp; partnership</h3>
-        <div class="ps-grid">
-          <label>Dancer’s age<input name="age" type="number" min="1" max="120" inputmode="numeric"></label>
-          <label>Age divisions you’re open to<input name="age_divisions" maxlength="65" placeholder="For example: Youth, Under 21"></label>
-          <label>Competitive level<input name="level" maxlength="65" placeholder="For example: Gold, Open Championship"></label>
-          <label>Next competition<input name="next_competition" maxlength="100" placeholder="Event and date, if known"></label>
-        </div>
-        <fieldset class="ps-options">
-          <legend>Dance styles</legend>
-          <label><input type="checkbox" name="style" value="Latin"> Latin</label>
-          <label><input type="checkbox" name="style" value="Ballroom"> Ballroom</label>
-          <label><input type="checkbox" name="style" value="10-Dance"> 10-Dance</label>
-        </fieldset>
-        <fieldset class="ps-options">
-          <legend>What arrangements are you open to?</legend>
-          <label><input type="checkbox" name="travel" value="Drive"> Drive</label>
-          <label><input type="checkbox" name="travel" value="Fly"> Fly</label>
-          <label><input type="checkbox" name="travel" value="Relocate"> Relocate</label>
-          <label><input type="checkbox" name="travel" value="Host"> Host</label>
-          <label><input type="checkbox" name="travel" value="Open to discussing"> Open to discussing</label>
-        </fieldset>
-        <div class="ps-grid">
-          <label>Open to sharing a studio?<select name="studio_share"><option value="">Select one</option><option>Yes</option><option>No</option><option>Open to discussing</option></select></label>
-          <label class="ps-wide">Dance and partnership goals<textarea name="goals" rows="4" maxlength="450" placeholder="What are you working toward, and what are you looking for in a partner?"></textarea></label>
-        </div>
-      </div>
-      <div class="ps-group" role="group" aria-labelledby="ps-send-heading">
-        <h3 id="ps-send-heading"><span>03</span> Photo, permission &amp; payment</h3>
-        <p class="ps-hint">Attach a high-quality dancer photo to the email before you send it. Announcements may appear on the ballroom screen and the Festival’s official social accounts after review.</p>
-        <label class="ps-consent"><input type="checkbox" name="permission" value="Yes" required> <span>I give permission to use this dancer’s photo and dance profile for the Festival’s partner-search announcement. If the dancer is under 18, I am their parent or legal guardian. <span aria-hidden="true">*</span></span></label>
-        <div class="ps-grid">
-          <label>Payment plan<select name="payment"><option value="">Select one</option><option>Paying by Zelle</option><option>Paying by check</option><option>Not decided yet</option></select></label>
-        </div>
-        <p class="ps-hint">This is not competition entry or payment confirmation.</p>
-        <button class="btn btn-primary" type="submit">Prepare email to Nina</button>
-      </div>
-    </fieldset>
-  </form>
-  <section class="ps-email" data-partner-preview hidden aria-labelledby="ps-email-heading">
-    <h3 id="ps-email-heading" tabindex="-1">Your registration is ready to email</h3>
-    <p>Open the draft, attach the dancer’s photo, then click <strong>Send</strong> in your email app. Nothing has been sent yet.</p>
-    <p class="ps-email-to">To: <strong>dance@brilliantdancefestival.com</strong></p>
-    <div class="actions">
-      <a class="btn btn-primary" data-partner-mail href="mailto:dance@brilliantdancefestival.com">Open email to Nina</a>
-      <button type="button" class="btn btn-secondary" data-partner-copy>Copy registration</button>
-    </div>
-    <p class="ps-hint" data-partner-status role="status"></p>
-    <details><summary>Review the email text</summary><pre data-partner-summary></pre></details>
-  </section>
 </div>"""
     body = page_hero("Competition resources", "Partner Search",
                      f"Find a dance partner or submit a partner-search announcement ahead of {e(site['eventDate'])}.",
-                     btn("Start your partner search", "#partner-search-form", "light")) \
+                     btn("Get the Partner Search form", "#partner-search-form", "light")) \
         + section(form, "partner-application-section", "", "partner-application-title") \
         + section(listings, "alt", section_head("Current listings", "Latin partner listings", "", "latin-partner-listings"), "latin-partner-listings")
     page("partner-search.html", content, "Partner Search",
          f"Submit a partner-search announcement for {site['name']} or browse current Latin partner listings.",
-         "partner-search.html", body, '<link rel="stylesheet" href="css/partner-search.css">\n<script src="js/partner-search.js" defer></script>\n')
+         "partner-search.html", body, '<link rel="stylesheet" href="css/partner-search.css">\n\n')
 
 
 def build_judges(content):
