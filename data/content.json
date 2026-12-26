@@ -384,6 +384,16 @@
       "name": "Michelle Friedman",
       "photo": "assets/images/people/michelle-friedman.png",
       "role": "Music Director"
+    },
+    {
+      "name": "Jasmine Licari",
+      "photo": "assets/images/people/jasmine-licari.png",
+      "role": "Deck Captain"
+    },
+    {
+      "name": "Vince Bailey",
+      "photo": "assets/images/people/vince-bailey.png",
+      "role": "Master of Ceremonies"
     }
   ],
   "organizers": [
