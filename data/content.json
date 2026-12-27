@@ -361,6 +361,48 @@
       "photo": "assets/images/people/sasha-kalenyuk-v2.png",
       "quote": "",
       "role": "Judge"
+    },
+    {
+      "joint": "",
+      "name": "Oleksandra Vereshchak",
+      "photo": "",
+      "quote": "",
+      "role": "Judge"
+    },
+    {
+      "joint": "",
+      "name": "Max Firestein",
+      "photo": "assets/images/people/max-firestein.png",
+      "quote": "",
+      "role": "Judge"
+    },
+    {
+      "joint": "",
+      "name": "Liliya Furman",
+      "photo": "assets/images/people/liliya-furman.png",
+      "quote": "",
+      "role": "Judge"
+    },
+    {
+      "joint": "",
+      "name": "Antonina Skobina",
+      "photo": "",
+      "quote": "",
+      "role": "Judge"
+    },
+    {
+      "joint": "",
+      "name": "Misha Randelovic",
+      "photo": "",
+      "quote": "",
+      "role": "Judge"
+    },
+    {
+      "joint": "",
+      "name": "Anna Oblakova",
+      "photo": "assets/images/people/anna-oblakova.png",
+      "quote": "",
+      "role": "Judge"
     }
   ],
   "missionText": "Brilliant Dance Festival recognizes young ballroom dancer talent with professionalism and respect, positioning the event as a leading competition for aspiring professionals.",
@@ -383,6 +425,11 @@
     {
       "name": "Michelle Friedman",
       "photo": "assets/images/people/michelle-friedman.png",
+      "role": "Music Director"
+    },
+    {
+      "name": "Robert Friedman",
+      "photo": "",
       "role": "Music Director"
     },
     {
