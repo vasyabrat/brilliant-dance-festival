@@ -99,5 +99,91 @@
           '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
       });
     }
+
+    // ---- Optional motion polish: sliding nav marker + localized button light ----
+    // Native links, focus order and menus remain the source of truth. No handlers
+    // prevent clicks, navigation or submissions; reduced-motion users keep the
+    // existing static current-page underline and ordinary CSS states.
+    if (nav && window.matchMedia && window.requestAnimationFrame) {
+      var motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+      var desktop = window.matchMedia('(min-width: 961px)');
+      var fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+      var mainItems = Array.prototype.slice.call(nav.querySelectorAll('.main-nav > ul > li > .nav-link, .main-nav > ul > li > .menu-btn'));
+      if (mainItems.length) {
+        var line = document.createElement('span');
+        line.className = 'nav-motion-line';
+        line.setAttribute('aria-hidden', 'true');
+        nav.appendChild(line);
+        var current = mainItems.filter(function (el) {
+          return el.getAttribute('aria-current') === 'page' || el.parentElement.classList.contains('is-current');
+        })[0] || null;
+        var hovered = null;
+        var queued = 0;
+        function focusedItem() {
+          var active = document.activeElement;
+          return mainItems.filter(function (el) { return el.parentElement.contains(active); })[0] || null;
+        }
+        function placeIndicator() {
+          queued = 0;
+          var enabled = desktop.matches && motion.matches;
+          nav.classList.toggle('nav-motion-ready', enabled);
+          if (!enabled) { line.classList.remove('is-shown'); return; }
+          var target = hovered || focusedItem() || current;
+          if (!target) { line.classList.remove('is-shown'); return; }
+          var box = target.getBoundingClientRect();
+          var outer = nav.getBoundingClientRect();
+          if (!box.width || !box.height) { line.classList.remove('is-shown'); return; }
+          line.style.setProperty('--nav-motion-x', (box.left - outer.left) + 'px');
+          line.style.setProperty('--nav-motion-y', (box.bottom - outer.top - 2) + 'px');
+          line.style.setProperty('--nav-motion-w', box.width + 'px');
+          line.classList.add('is-shown');
+        }
+        function queueIndicator() {
+          if (!queued) queued = window.requestAnimationFrame(placeIndicator);
+        }
+        mainItems.forEach(function (el) {
+          el.parentElement.addEventListener('pointerenter', function (e) {
+            if (e.pointerType === 'touch' || !fine.matches) return;
+            hovered = el;
+            queueIndicator();
+          });
+          el.parentElement.addEventListener('pointerleave', function () {
+            if (hovered === el) { hovered = null; queueIndicator(); }
+          });
+        });
+        nav.addEventListener('pointerleave', function () { hovered = null; queueIndicator(); });
+        nav.addEventListener('focusin', queueIndicator);
+        nav.addEventListener('focusout', queueIndicator);
+        window.addEventListener('resize', function () { hovered = null; queueIndicator(); });
+        function watchPreference(query) {
+          if (query.addEventListener) query.addEventListener('change', function () { hovered = null; queueIndicator(); });
+          else if (query.addListener) query.addListener(function () { hovered = null; queueIndicator(); });
+        }
+        watchPreference(motion);
+        watchPreference(desktop);
+        watchPreference(fine);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(queueIndicator);
+        if ('ResizeObserver' in window) new ResizeObserver(queueIndicator).observe(nav);
+        placeIndicator();
+        // Start from the current real underline location instead of animating in
+        // from the page corner on first paint.
+        window.requestAnimationFrame(function () { line.classList.add('is-primed'); });
+      }
+
+      // Pointer light is only decorative, only on the active button and mouse.
+      // It never transforms the button's hit area or modifies its destination.
+      document.querySelectorAll('.btn').forEach(function (button) {
+        button.addEventListener('pointermove', function (e) {
+          if (!motion.matches || !fine.matches || e.pointerType !== 'mouse') return;
+          var r = button.getBoundingClientRect();
+          button.style.setProperty('--motion-x', (e.clientX - r.left) + 'px');
+          button.style.setProperty('--motion-y', (e.clientY - r.top) + 'px');
+          button.classList.add('motion-lit');
+        }, { passive: true });
+        function clearLight() { button.classList.remove('motion-lit'); }
+        button.addEventListener('pointerleave', clearLight);
+        button.addEventListener('pointercancel', clearLight);
+      });
+    }
   });
 })();

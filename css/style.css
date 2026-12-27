@@ -617,3 +617,64 @@ ul, ol { margin: 0; padding: 0; }
 .dss-bundle-link svg { width: 14px; height: 14px; }
 @media (max-width: 860px) { .dss-actions { max-width: none; } }
 @media (max-width: 640px) { .dss-bundle { grid-template-columns: 32px minmax(0, 1fr); gap: 12px; padding: 12px; } .dss-bundle-mark { width: 32px; } }
+
+
+/* ---------- Festival microinteractions (motion only; identical resting layout) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  :root { --motion-settle: cubic-bezier(.2,.82,.22,1); --motion-spring: cubic-bezier(.2,.8,.25,1.14); }
+  .btn {
+    transition: background-color .25s var(--motion-settle), color .25s var(--motion-settle),
+      border-color .25s var(--motion-settle), transform .32s var(--motion-spring),
+      scale .28s var(--motion-spring), box-shadow .25s var(--motion-settle);
+  }
+  .btn:active:not([disabled]):not([aria-disabled="true"]) { scale: .975; transition-duration: .12s; }
+  .btn .arrow, .text-link .arrow, .dss-bundle-link .arrow, .link-rows .arrow {
+    transition: transform .32s var(--motion-spring);
+  }
+  .btn:active .arrow { transform: translateX(1px); }
+  .menu-btn, .main-nav .nav-link, .nav-toggle { transition: color .2s, background-color .2s, scale .25s var(--motion-spring); }
+  .menu-btn:active, .main-nav .nav-link:active, .nav-toggle:active { scale: .97; transition-duration: .12s; }
+  .chev, .nav-toggle .bars, .nav-toggle .bars::before, .nav-toggle .bars::after { transition-timing-function: var(--motion-spring); }
+  .submenu { transition: opacity .23s var(--motion-settle), transform .26s var(--motion-spring), visibility .23s; }
+  .site-form input, .site-form textarea { transition: border-color .22s var(--motion-settle), box-shadow .28s var(--motion-settle); }
+  @media (max-width: 960px) {
+    .js .main-nav { transition: opacity .24s var(--motion-settle), transform .3s var(--motion-spring), visibility .24s; }
+    .has-menu.open > .submenu { animation: motion-submenu-in .26s var(--motion-settle) both; }
+    @keyframes motion-submenu-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+  }
+  @media (min-width: 961px) {
+    .main-nav.nav-motion-ready { position: relative; }
+    .main-nav.nav-motion-ready > ul > li > [aria-current="page"],
+    .main-nav.nav-motion-ready > ul > .has-menu.is-current > .menu-btn { box-shadow: none; }
+    .nav-motion-line {
+      position: absolute; top: 0; left: 0; height: 2px; width: var(--nav-motion-w, 0px);
+      transform: translate3d(var(--nav-motion-x,0px),var(--nav-motion-y,0px),0);
+      background: var(--champagne); opacity: 0; pointer-events: none;
+    }
+    .nav-motion-line.is-primed { transition: transform .36s var(--motion-spring), width .36s var(--motion-spring), opacity .14s var(--motion-settle); }
+    .nav-motion-line.is-shown { opacity: 1; }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .btn.motion-lit:hover {
+      background-image: radial-gradient(150px 82px at var(--motion-x,50%) var(--motion-y,50%),rgba(255,255,255,.16),transparent 82%);
+    }
+    .btn-light.motion-lit:hover { background-image: radial-gradient(150px 82px at var(--motion-x,50%) var(--motion-y,50%),rgba(255,255,255,.33),transparent 82%); }
+    .btn-text.motion-lit:hover { background-image: none; }
+    .text-link:hover .arrow, .dss-bundle-link:hover .arrow, .link-rows a:hover .arrow { transform: translateX(4px); }
+    .path, .form-card, .vendor-card, .partner-feature, .dss-bundle {
+      transition: translate .34s var(--motion-spring), box-shadow .32s var(--motion-settle);
+    }
+    .js:not(.js-failed) :is(.path,.form-card,.vendor-card,.partner-feature,.dss-bundle).reveal {
+      transition: opacity .7s var(--ease), transform .7s var(--ease), translate .34s var(--motion-spring), box-shadow .32s var(--motion-settle);
+    }
+    :is(.path,.form-card,.vendor-card,.partner-feature,.dss-bundle):hover,
+    :is(.path,.form-card,.vendor-card,.partner-feature,.dss-bundle):focus-within {
+      translate: 0 -3px; box-shadow: 0 12px 28px rgba(16,28,63,.12);
+    }
+    .dss-bundle:hover, .dss-bundle:focus-within { box-shadow: 0 8px 18px rgba(0,0,0,.2); }
+    .vendor-logo img { transition: scale .42s var(--motion-spring); }
+    .vendor-card:hover .vendor-logo img, .vendor-card:focus-within .vendor-logo img { scale: 1.035; }
+  }
+}
+.nav-motion-line { pointer-events: none; }
+@media (max-width: 960px), (prefers-reduced-motion: reduce) { .nav-motion-line { display: none; } }
