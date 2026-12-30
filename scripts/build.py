@@ -513,13 +513,21 @@ def organizer_block(content, compact=False):
 </div>"""
 
 
+def camp_schedule(content, day):
+    """Separate day schedules with a fallback for older content backups."""
+    if day == 2 and "campScheduleDay2" in content:
+        return content["campScheduleDay2"]
+    return content["campSchedule"]
+
+
 def three_days(content):
     site = content["site"]
-    camp_rows = "".join(f'<li><span class="time">{e(s["time"])}</span><span>{e(s["label"])}</span></li>' for s in content["campSchedule"])
+    camp_rows1 = program_rows(camp_schedule(content, 1))
+    camp_rows2 = program_rows(camp_schedule(content, 2))
     comp_rows = "".join(f'<li><span class="time">{e(s["time"])}</span><span>{e(s["label"])}</span></li>' for s in content["homeSchedule"])
     days = [
-        (site["campStartISO"], "Training Camp", "Day 1", "camp", camp_rows, "camp.html", "Camp details"),
-        (site["campEndISO"], "Training Camp", "Day 2", "camp", camp_rows, "camp.html", "Camp details"),
+        (site["campStartISO"], "Training Camp", "Day 1", "camp", camp_rows1, "camp.html", "Camp details"),
+        (site["campEndISO"], "Training Camp", "Day 2", "camp", camp_rows2, "camp.html", "Camp details"),
         (site["eventDateISO"], "Competition", "Competition day", "comp", comp_rows, "schedule.html", "Full schedule"),
     ]
     cards = ""
@@ -957,7 +965,8 @@ def program_rows(items, time_key="time"):
 
 def build_schedule(content):
     site = content["site"]
-    camp = program_rows(content["campSchedule"])
+    camp1 = program_rows(camp_schedule(content, 1))
+    camp2 = program_rows(camp_schedule(content, 2))
     open_rows = program_rows(content["homeSchedule"])
     blocks = program_rows(content["competitionSchedule"])
     w1, m1, n1 = day_parts(site["campStartISO"]); w2, m2, n2 = day_parts(site["campEndISO"]); w3, m3, n3 = day_parts(site["eventDateISO"])
@@ -966,9 +975,9 @@ def build_schedule(content):
                      "Training Camp on Friday and Saturday, competition on Sunday. Final competition scheduling is published during event week and may change with entries.") + section(f"""
 <div class="timeline">
   <div class="tl-day camp {reveal()}"><div class="tl-date"><span>{w1}</span><strong>{m1} {n1}</strong></div>
-    <div class="tl-body"><h2>Training Camp &mdash; Day 1</h2><ul class="program">{camp}</ul></div></div>
+    <div class="tl-body"><h2>Training Camp &mdash; Day 1</h2><ul class="program">{camp1}</ul></div></div>
   <div class="tl-day camp {reveal()}"><div class="tl-date"><span>{w2}</span><strong>{m2} {n2}</strong></div>
-    <div class="tl-body"><h2>Training Camp &mdash; Day 2</h2><ul class="program">{camp}</ul></div></div>
+    <div class="tl-body"><h2>Training Camp &mdash; Day 2</h2><ul class="program">{camp2}</ul></div></div>
   <div class="tl-day comp {reveal()}"><div class="tl-date"><span>{w3}</span><strong>{m3} {n3}</strong></div>
     <div class="tl-body"><h2>Competition</h2>
       <ul class="program">{open_rows}</ul>
@@ -983,7 +992,8 @@ def build_schedule(content):
 def build_camp(content):
     site = content["site"]
     forms = has_forms(content)
-    camp_items = "".join(f'<li><span>{e(s["label"])}</span><span class="time">{e(s["time"])}</span></li>' for s in content["campSchedule"])
+    def camp_items(day):
+        return "".join(f'<li><span>{e(s["label"])}</span><span class="time">{e(s["time"])}</span></li>' for s in camp_schedule(content, day))
     w1, m1, n1 = day_parts(site["campStartISO"]); w2, m2, n2 = day_parts(site["campEndISO"])
     pricing = "".join(
         f'<div class="price {reveal()}"><h3>{e(p["title"])}</h3><p class="amount">{e(p["amount"])}</p><p>{e(p["note"])}</p>'
@@ -1022,7 +1032,7 @@ def build_camp(content):
     <h3 class="h3-display">Camp at a glance</h3>
     <dl class="facts">
       <div><dt>Dates</dt><dd>{e(w1)} {e(m1)} {n1} &amp; {e(w2)} {e(m2)} {n2}, 2027</dd></div>
-      <div><dt>Format</dt><dd>Private lessons, lectures (four per day) and practice rounds</dd></div>
+      <div><dt>Format</dt><dd>Private lessons, lectures and practice rounds</dd></div>
       <div><dt>Coaches</dt><dd>{e(coach_names)}</dd></div>
       <div><dt>Pricing</dt><dd>{' &middot; '.join(e(p['amount']) + ' ' + e(p.get('short') or p['title'].lower()) for p in content['campPricing']) if content['campPricing'] else 'To be announced'}</dd></div>
       <div><dt>Registration</dt><dd>{'Pay online below' if paying else 'Details to be announced'}</dd></div>
@@ -1037,8 +1047,8 @@ def build_camp(content):
 </div>""", "", section_head("Overview", "Camp at Brilliant", "", "camp-title", "left"), "camp-title") \
         + section(f"""
 <div class="duo">
-  <div class="panel {reveal()}"><h3 class="h3-display">{w1}, {m1} {n1}</h3><p class="day-sub">Training Camp &mdash; Day 1</p><ul class="time-list">{camp_items}</ul></div>
-  <div class="panel {reveal()}"><h3 class="h3-display">{w2}, {m2} {n2}</h3><p class="day-sub">Training Camp &mdash; Day 2</p><ul class="time-list">{camp_items}</ul></div>
+  <div class="panel {reveal()}"><h3 class="h3-display">{w1}, {m1} {n1}</h3><p class="day-sub">Training Camp &mdash; Day 1</p><ul class="time-list">{camp_items(1)}</ul></div>
+  <div class="panel {reveal()}"><h3 class="h3-display">{w2}, {m2} {n2}</h3><p class="day-sub">Training Camp &mdash; Day 2</p><ul class="time-list">{camp_items(2)}</ul></div>
 </div>""", "alt", section_head("Schedule", "Two days of training", "", "campdays-title", "left"), "campdays-title") \
         + section(pricing_html, "", section_head("Pricing", "Camp pricing", "", "price-title", "left"), "price-title") \
         + partner_callout(content, "camp") \

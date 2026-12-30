@@ -107,12 +107,54 @@
       "time": "8:45 AM – 5:00 PM"
     },
     {
-      "label": "Lectures (four per day)",
-      "time": "5:00 – 7:00 PM"
+      "label": "Lecture: Alexander Chesnokov",
+      "time": "5:00 PM"
+    },
+    {
+      "label": "Lecture: Andrej Skufca",
+      "time": "5:30 PM"
+    },
+    {
+      "label": "Lecture: Katusha Spasitel",
+      "time": "6:00 PM"
+    },
+    {
+      "label": "Lecture: Grażyna Grabicka",
+      "time": "6:30 PM"
     },
     {
       "label": "Practice Rounds",
       "time": "7:00 – 9:00 PM"
+    }
+  ],
+  "campScheduleDay2": [
+    {
+      "label": "Private Lessons",
+      "time": "8:45 AM – 5:00 PM"
+    },
+    {
+      "label": "Lecture: Riccardo Cocchi",
+      "time": "5:00 PM"
+    },
+    {
+      "label": "Lecture: Maria Manusova",
+      "time": "5:30 PM"
+    },
+    {
+      "label": "Lecture: Darren Hammond & Marina Steshenko",
+      "time": "6:00 PM"
+    },
+    {
+      "label": "Lecture: Marat Gimaev",
+      "time": "6:30 PM"
+    },
+    {
+      "label": "Lecture: Artem Kuklin",
+      "time": "7:00 PM"
+    },
+    {
+      "label": "Practice Rounds (start time to be confirmed)",
+      "time": "After lectures"
     }
   ],
   "coachingPass": {
