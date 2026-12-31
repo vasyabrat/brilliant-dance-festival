@@ -73,16 +73,16 @@
   <form class="site-form reveal" id="contact-form" data-mailto="Dance@brilliantdancefestival.com">
     <h2 class="h3-display">Send a message</h2>
     <div class="row-2">
-      <div><label for="name">Name <span aria-hidden="true">*</span></label><input type="text" id="name" name="name" autocomplete="name" required></div>
-      <div><label for="email">Email <span aria-hidden="true">*</span></label><input type="email" id="email" name="email" autocomplete="email" required></div>
+      <div><label for="name">Name <span aria-hidden="true">*</span></label><input type="text" id="name" autocomplete="name" required></div>
+      <div><label for="email">Email <span aria-hidden="true">*</span></label><input type="email" id="email" autocomplete="email" required></div>
     </div>
     <div class="row-2">
-      <div><label for="phone">Phone</label><input type="tel" id="phone" name="phone" autocomplete="tel"></div>
-      <div><label for="subject">Subject</label><input type="text" id="subject" name="subject"></div>
+      <div><label for="phone">Phone</label><input type="tel" id="phone" autocomplete="tel"></div>
+      <div><label for="subject">Subject</label><input type="text" id="subject"></div>
     </div>
-    <div><label for="message">Message</label><textarea id="message" name="message" rows="6"></textarea></div>
-    <button type="submit" class="btn btn-primary">Send message</button>
-    <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+    <div><label for="message">Message</label><textarea id="message" rows="6"></textarea></div>
+    <button type="submit" class="btn btn-primary" disabled>Send message</button>
+    <p class="form-status" id="form-status" role="status" aria-live="polite">If the email composer is unavailable, please use the email address above.</p>
   </form>
 </div></div></section>
 </main>

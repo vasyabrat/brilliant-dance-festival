@@ -27,6 +27,7 @@ import time
 
 from flask import Flask, jsonify, request, session, send_from_directory, abort
 from werkzeug.security import generate_password_hash, check_password_hash
+from public_files import public_file
 
 SERVER_DIR = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(SERVER_DIR)
@@ -56,6 +57,9 @@ else:
 app.config.update(
     SESSION_COOKIE_HTTPONLY=True,
     SESSION_COOKIE_SAMESITE="Lax",
+    # Localhost development remains possible; public HTTPS hosts must use Secure.
+    SESSION_COOKIE_SECURE=os.environ.get("HOST", "127.0.0.1") not in {"127.0.0.1", "localhost", "::1"},
+    MAX_CONTENT_LENGTH=1024 * 1024,
 )
 
 
@@ -129,13 +133,11 @@ def admin_static(filename):
 
 @app.route("/<path:filename>")
 def static_files(filename):
-    # Serve any other file in the repo (html pages, css, js, assets) as-is.
-    full_path = os.path.join(ROOT, filename)
-    if not os.path.abspath(full_path).startswith(ROOT):
+    # Only explicitly public pages/assets; auth files, backups, source and .git
+    # must never be returned through the public static-file route.
+    if not public_file(ROOT, filename):
         abort(404)
-    if os.path.isfile(full_path):
-        return send_from_directory(ROOT, filename)
-    abort(404)
+    return send_from_directory(ROOT, filename)
 
 
 # ---------------------------------------------------------------------------
@@ -259,4 +261,5 @@ def not_found(_e):
 if __name__ == "__main__":
     bootstrap_auth()
     port = int(os.environ.get("PORT", 5050))
-    app.run(host="0.0.0.0", port=port, debug=os.environ.get("FLASK_DEBUG") == "1")
+    host = os.environ.get("HOST", "127.0.0.1")
+    app.run(host=host, port=port, debug=host in {"127.0.0.1", "localhost", "::1"} and os.environ.get("FLASK_DEBUG") == "1")

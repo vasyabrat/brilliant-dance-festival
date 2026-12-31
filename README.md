@@ -83,11 +83,12 @@ Saving always rewrites `data/content.json`, regenerates every HTML page, and the
 
 ## Deploying
 
-The static frontend can be hosted anywhere static files work (Vercel, Netlify, GitHub Pages, S3, etc. — see `vercel.json`). **The admin dashboard needs a persistent Node/Python-capable host**, since it writes to a local file (`data/content.json`) — this won't work on Vercel serverless functions, which have a read-only/ephemeral filesystem. Good options: Render, Railway, Fly.io, a small VPS, or just running `python3 server/app.py` on a machine you control (e.g. behind a reverse proxy with HTTPS).
+The Vercel build runs `node scripts/prepare-public.mjs` and publishes only the allowlisted public pages, CSS, JavaScript, and assets in `dist/`. Repository source, raw content JSON, admin shell, server credentials/configuration, and backups are not part of the public deployment. The public pages preserve their content and omit the inactive local-only Admin footer link. The optional admin dashboard remains available via the Flask server locally; it is not an active Vercel admin API. **The admin dashboard needs a persistent Node/Python-capable host**, since it writes to a local file (`data/content.json`) — this won't work on Vercel serverless functions, which have a read-only/ephemeral filesystem. Good options: Render, Railway, Fly.io, a small VPS, or just running `python3 server/app.py` on a machine you control (e.g. behind a reverse proxy with HTTPS).
 
 Environment variables the backend understands:
 
 - `PORT` — port to listen on (default `5050`)
+- `HOST` — bind address (default `127.0.0.1`; only set a public host behind HTTPS, which enables the Secure session cookie)
 - `SECRET_KEY` — session signing key (auto-generated and persisted to `server/.secret_key` if not set)
 - `FLASK_DEBUG=1` — enable Flask's debug/reload mode (development only)
 

@@ -98,6 +98,10 @@
         window.location.href = 'mailto:' + form.getAttribute('data-mailto') +
           '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
       });
+      var submit = form.querySelector('button[type=submit]');
+      if (submit) submit.disabled = false;
+      var fallback = document.getElementById('form-status');
+      if (fallback) fallback.textContent = '';
     }
 
     // ---- Optional motion polish: sliding nav marker + localized button light ----
